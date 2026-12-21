@@ -1,0 +1,54 @@
+systemctl --failed
+
+grep -iE "error|fail|critical|panic|oom" /var/log/messages | grep -viE "org\.bluez|pulseaudio|dnf-makecache|Failed to download metadata for repo|repom\.xml|managed-keys-zone|DNSKEY"
+
+sar -u
+top
+uptime
+free -h
+cat /proc/meminfo
+vmstat 1 5
+swapon --show
+journalctl -k | grep -i 'out of memory'
+
+df -hT
+df -ih
+findmnt
+lsblk
+iostat -xz 1 5
+vmstat 1 5
+
+ip addr
+ip route
+ip -s link
+ss -lntup
+ss -ant
+timedatectl
+chronyc tracking
+chronyc sources -v
+
+systemctl status crond
+crontab -l
+cat /etc/crontab
+journalctl -u crond
+ls -lh /backup
+ls -lh /backup/log
+
+ss -lntup
+systemctl status httpd
+curl -I http://127.0.0.1
+tail -100 /var/log/httpd/error_log
+tail -100 /var/log/httpd/access_log
+
+ps -ef | grep -i java
+pgrep -af 程序名稱
+systemctl status 服務名稱
+ss -lntup
+systemctl status httpd
+curl -I http://127.0.0.1
+tail -100 /var/log/httpd/error_log
+tail -100 /var/log/httpd/access_log
+systemctl status postfix
+systemctl status mariadb
+mysqladmin ping
+mysql -e 'SHOW DATABASES;'
